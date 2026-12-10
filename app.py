@@ -5,6 +5,13 @@ from graph import app
 st.set_page_config(page_title="Issue Detection System")
 
 st.title("Issue Detection System")
+with open("sample_dataset.xlsx", "rb") as file:
+    st.download_button(
+        label="Download Sample Dataset",
+        data=file.read(),
+        file_name="sample_dataset.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
 
 uploaded_file = st.file_uploader(
     "Upload Excel File",
